@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auren Perpétuo — por dentro, camada por camada</title>
+<meta name="description" content="Demonstração de portfólio: um relógio de uma marca fictícia, gerado em código, desmontado pela rolagem e montado de novo num configurador.">
+<meta name="theme-color" content="#05120d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2305120d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c9a65b' stroke-width='2'/%3E%3Cpath d='M16 9v7l4 3' stroke='%23e4e7e3' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="css/site.css">
+<!-- script comum (não módulo), para abrir também direto do arquivo; gerado por ferramentas/empacotar.mjs -->
+<script defer src="js/auren.js"></script>
+</head>
+<body>
+
+<canvas class="kit-gl" aria-hidden="true"></canvas>
+
+<aside class="aviso" aria-label="Aviso de portfólio">
+  <p><b>Peça de portfólio</b> <span>A Auren não existe — a marca, os modelos, os preços e as boutiques são fictícios. Esta página é uma demonstração de trabalho.</span></p>
+</aside>
+
+<header class="nav">
+  <a class="marca" href="#topo">Auren</a>
+  <nav class="nav-links" id="menu" aria-label="Seções">
+    <a href="#caixa" data-ir="1">A caixa</a>
+    <a href="#camadas" data-ir="2">Por dentro</a>
+    <a href="#pulseira" data-ir="3">Pulseira</a>
+    <a href="#monte" data-ir="4" class="nav-cta">Monte o seu</a>
+  </nav>
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<nav class="trilho" aria-label="Capítulos">
+  <button data-ir="0"><span>00</span><i>Entrada</i></button>
+  <button data-ir="1"><span>01</span><i>A caixa</i></button>
+  <button data-ir="2"><span>02</span><i>Por dentro</i></button>
+  <button data-ir="3"><span>03</span><i>Pulseira</i></button>
+  <button data-ir="4"><span>04</span><i>Monte o seu</i></button>
+  <button data-ir="5"><span>05</span><i>Boutique</i></button>
+</nav>
+
+<main data-kit-pagina id="topo">
+  <svg class="fio" aria-hidden="true">
+    <defs>
+      <clipPath id="fio-feito"><rect class="fio-feito-r" x="0" y="0" width="100%" height="0"/></clipPath>
+      <clipPath id="fio-falta"><rect class="fio-falta-r" x="0" y="0" width="100%" height="0"/></clipPath>
+    </defs>
+    <path class="fio-falta" clip-path="url(#fio-falta)" d=""/>
+    <path class="fio-feito" clip-path="url(#fio-feito)" d=""/>
+  </svg>
+
+  <!-- 00 · entrada -->
+  <section class="hero" data-pose="hero">
+    <div class="bloco">
+      <h1 data-palavras>Um relógio é feito de camadas. Role para abrir este.</h1>
+      <p class="hero-sub" data-rv="up">O Auren Perpétuo, do cristal ao fundo, desmontado peça por peça enquanto você desce a página, e montado de novo do jeito que você escolher.</p>
+      <div class="acoes" data-rv="up">
+        <a class="btn btn-cheio" href="#monte" data-ir="4">Montar o meu</a>
+        <a class="btn" href="#caixa" data-ir="1">Ver por dentro</a>
+      </div>
+      <p class="hora" data-rv="fade">Os ponteiros marcam a sua hora agora.</p>
+    </div>
+  </section>
+
+  <!-- 01 · a caixa -->
+  <section class="cap cap-direita" id="caixa" data-pose="caixa">
+    <div class="bloco">
+      <h2 data-palavras>Fechada como uma ostra.</h2>
+      <p class="lead" data-rv="up">O fundo e a coroa são rosqueados na caixa e fecham o mostrador para a água e para o pó. Antes de acertar a hora, a coroa precisa ser desenroscada, como a que acabou de sair do lado direito.</p>
+      <dl class="fatos">
+        <div data-rv="up"><dt>Coroa</dt><dd>Rosqueada, com três zonas de vedação</dd></div>
+        <div data-rv="up"><dt>Cristal</dt><dd>Safira, quase impossível de riscar</dd></div>
+        <div data-rv="up"><dt>Abissal</dt><dd>Estanque até 300 metros</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 · por dentro -->
+  <section class="cap" id="camadas" data-pose="camadas">
+    <div class="bloco">
+      <h2 data-palavras>Seis camadas entre o vidro e o pulso.</h2>
+      <p class="lead" data-rv="up">Na ordem em que saem, da frente para trás:</p>
+      <ol class="camadas">
+        <li data-rv="up"><span>01</span><div><b>Cristal de safira</b><p>Com uma lupa sobre a data, que a deixa duas vezes e meia maior.</p></div></li>
+        <li data-rv="up"><span>02</span><div><b>Luneta</b><p>Inserto de cerâmica, que não desbota no sol nem no sal.</p></div></li>
+        <li data-rv="up"><span>03</span><div><b>Ponteiros e mostrador</b><p>Índices em ouro 18 k cheios de material luminoso, que brilha azul no escuro.</p></div></li>
+        <li data-rv="up"><span>04</span><div><b>Calibre A70</b><p>Setenta horas de reserva, espiral azul e o rotor automático atrás.</p></div></li>
+        <li data-rv="up"><span>05</span><div><b>Caixa</b><p>O corpo maciço, com os chifres que seguram a pulseira.</p></div></li>
+        <li data-rv="up"><span>06</span><div><b>Fundo</b><p>Rosqueado com as caneluras de sempre. É nele que vai a sua gravação.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 · pulseira -->
+  <section class="cap cap-direita" id="pulseira" data-pose="montagem">
+    <div class="bloco">
+      <h2 data-palavras>E volta a ser um relógio.</h2>
+      <p class="lead" data-rv="up">A pulseira fecha o desenho. Escolha a que combina com o seu pulso:</p>
+      <dl class="fatos">
+        <div data-rv="up"><dt>Atlântica</dt><dd>Três elos largos por fileira. A mais robusta.</dd></div>
+        <div data-rv="up"><dt>Riviera</dt><dd>Cinco elos menores, que dobram melhor e brilham mais.</dd></div>
+        <div data-rv="up"><dt>Flex</dt><dd>Lâmina de metal coberta de borracha. Leve e firme.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 04 · configurador -->
+  <section class="monte" id="monte" data-pose="config" aria-labelledby="monte-titulo">
+    <div class="monte-palco" aria-label="Pré-visualização do relógio. Arraste para girar." role="img"></div>
+    <div class="monte-vistas" role="group" aria-label="Vista">
+      <button type="button" data-vista="frente" aria-pressed="true">Frente</button>
+      <button type="button" data-vista="perfil" aria-pressed="false">Perfil</button>
+      <button type="button" data-vista="fundo" aria-pressed="false">Fundo</button>
+    </div>
+    <form class="painel" id="painel" aria-describedby="monte-dica">
+      <div class="painel-topo">
+        <h2 id="monte-titulo">Monte o seu</h2>
+        <p id="monte-dica">Cada escolha muda o relógio ao lado. Arraste o relógio para girar.</p>
+      </div>
+      <div class="grupos"><!-- preenchido por configurador.js --></div>
+      <div class="painel-pe">
+        <p class="preco"><span>Preço ilustrativo</span><b data-preco>—</b></p>
+        <button type="button" class="btn btn-cheio" data-reservar>Reservar na boutique</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 05 · boutique -->
+  <section class="fim" id="boutique" data-pose="fim">
+    <div class="faixa" aria-hidden="true">
+      <div><span>Abissal</span><span>Diário</span><span>Meridiano</span><span>Cronógrafo Pista</span><span>Abissal</span><span>Diário</span><span>Meridiano</span><span>Cronógrafo Pista</span></div>
+    </div>
+    <div class="fim-texto">
+      <h2 data-palavras>Leve a sua configuração a uma boutique.</h2>
+      <p class="lead" data-rv="up">A boutique recebe o resumo, confirma se o relógio está disponível e marca uma prova. Nesta demonstração, nada é enviado.</p>
+      <div class="acoes" data-rv="up">
+        <a class="btn btn-cheio" data-email href="mailto:boutique@auren.example">Escrever para a boutique</a>
+        <a class="btn" href="#monte" data-ir="4">Voltar ao configurador</a>
+      </div>
+    </div>
+    <footer class="rodape">
+      <span>Demonstração de portfólio, 2026. A Auren é uma marca fictícia.</span>
+      <span>Relógio desenhado em código e renderizado ao vivo em WebGL.</span>
+    </footer>
+  </section>
+</main>
+
+<dialog class="reserva" aria-labelledby="reserva-titulo">
+  <form method="dialog">
+    <h2 id="reserva-titulo">Sua configuração</h2>
+    <dl class="reserva-lista"></dl>
+    <p class="preco"><span>Preço ilustrativo</span><b data-preco>—</b></p>
+    <p class="reserva-nota">Esta é uma demonstração: nenhum pedido é enviado. O link guarda as suas escolhas para abrir de novo depois.</p>
+    <div class="acoes">
+      <button type="button" class="btn btn-cheio" data-copiar>Copiar link da configuração</button>
+      <a class="btn" data-email href="mailto:boutique@auren.example">Escrever para a boutique</a>
+      <button class="btn btn-fechar" value="fechar">Fechar</button>
+    </div>
+    <p class="reserva-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* =====================================================================
+   kit.css — o que o kit precisa no CSS. O site traz o próprio estilo por
+   cima; aqui só há o canvas, as revelações e o painel do modo diretor.
+   Tudo em rem, para a escala de 80% no desktop valer também aqui.
+   ===================================================================== */
+
+:root {
+  --kit-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --kit-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------------------------------------------------------- o canvas */
+.kit-gl {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+.sem-webgl .kit-gl { display: none; }
+
+/* --------------------------------------------------------- revelações */
+[data-rv] {
+  opacity: 0;
+  transition: opacity .9s var(--kit-ease), transform 1.05s var(--kit-ease-out);
+}
+[data-rv="up"] { transform: translate3d(0, 1.6rem, 0); }
+[data-rv].rv-in { opacity: 1; transform: none; }
+
+/* A máscara ganha um respiro acima: sem ele, o overflow corta o acento
+   das maiúsculas (INVISÍVEL sairia sem o acento). */
+.rv-mascara {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding-top: .16em; margin-top: -.16em;
+  padding-bottom: .08em; margin-bottom: -.08em;
+}
+.rv-palavra {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  transition: transform 1.1s var(--kit-ease-out), opacity .6s var(--kit-ease);
+  transition-delay: var(--atraso, 0ms);
+}
+.rv-palavras.rv-in .rv-palavra { transform: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rv], .rv-palavra { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ------------------------------------------------------- modo diretor */
+.kd-livre .kit-gl { pointer-events: auto; cursor: grab; }
+.kd-livre .kit-gl:active { cursor: grabbing; }
+.kd-livre [data-kit-pagina] { opacity: .1; pointer-events: none; transition: opacity .3s; }
+.kd-sem-pagina [data-kit-pagina] { opacity: 0; transition: opacity .3s; }
+
+.kd {
+  position: fixed; top: 1rem; right: 1rem; z-index: 2147483000;
+  width: min(21rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem); overflow: auto;
+  padding: .9rem;
+  font: 400 .75rem/1.45 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  color: #dfe6ec;
+  background: rgba(8, 11, 15, .88);
+  border: 1px solid rgba(143, 230, 255, .22);
+  border-radius: .6rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, .5);
+}
+.kd.kd-oculto { display: none; }
+.kd button {
+  font: inherit; color: inherit; cursor: pointer;
+  min-height: 1.9rem; padding: .25rem .6rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: .35rem;
+}
+.kd button:hover:not(:disabled) { background: rgba(143, 230, 255, .14); }
+.kd button:disabled { opacity: .35; cursor: not-allowed; }
+.kd button.on { background: #8fe6ff; color: #05070a; border-color: #8fe6ff; }
+.kd button.kd-perigo { border-color: rgba(255, 120, 90, .45); }
+.kd-topo { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+.kd-topo b { color: #8fe6ff; letter-spacing: .06em; text-transform: uppercase; }
+.kd-leitura { color: #9aa6b2; }
+.kd-modos { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-bottom: .6rem; }
+.kd-pose { margin-bottom: .5rem; font-size: .7rem; }
+.kd-faixa { display: grid; gap: .15rem; margin: .45rem 0; }
+.kd-faixa span { display: flex; justify-content: space-between; }
+.kd-faixa i { font-style: normal; color: #ffd166; }
+.kd-faixa input { width: 100%; accent-color: #8fe6ff; }
+.kd-lista { list-style: none; margin: .6rem 0; padding: 0; display: grid; gap: .3rem; }
+.kd-lista li { display: grid; grid-template-columns: 1.4rem 1fr auto auto; gap: .35rem; align-items: center; }
+.kd-n { color: #ffd166; }
+.kd-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kd-acoes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.kd-imagem { margin-top: .4rem; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: .5rem; }
+.kd-imagem summary { cursor: pointer; color: #8fe6ff; }
+.kd-aviso { margin: .5rem 0 0; color: #9aa6b2; transition: color .2s; }
+.kd-aviso.kd-flash { color: #ffd166; }
